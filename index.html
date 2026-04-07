@@ -1,0 +1,178 @@
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+
+const supplements = [
+  {
+    id: 1,
+    name: "NMN Supplement",
+    benefit: "Boosts NAD+ for cellular energy & longevity",
+    science: [
+      "Converts to NAD+ which supports mitochondrial energy production",
+      "Plays a role in DNA repair and cellular health",
+      "May improve endurance and metabolic function"
+    ],
+    research: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7238909/",
+    amazon: "https://amzn.to/4e4r1Po",
+    reviews: [
+      "Noticeably more energy throughout the day",
+      "Helped my focus and recovery",
+      "Feels like a real longevity upgrade"
+    ],
+    rating: 4.6
+  },
+  {
+    id: 2,
+    name: "Collagen Peptides",
+    benefit: "Supports skin, joints, and connective tissue",
+    science: [
+      "Provides amino acids like glycine and proline",
+      "Supports skin elasticity and hydration",
+      "Improves joint function and recovery"
+    ],
+    research: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6835901/",
+    amazon: "https://amzn.to/41R41Mw",
+    reviews: [
+      "Skin looks healthier and smoother",
+      "My joints feel way better",
+      "Easy to mix and actually works"
+    ],
+    rating: 4.8
+  },
+  {
+    id: 3,
+    name: "Omega-3 Fish Oil",
+    benefit: "Heart, brain, and inflammation support",
+    science: [
+      "Contains EPA and DHA essential fatty acids",
+      "Supports cardiovascular and brain health",
+      "Reduces inflammation markers"
+    ],
+    research: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3262608/",
+    amazon: "https://amzn.to/4sQhIqU",
+    reviews: [
+      "Improved my overall health",
+      "Great for recovery and inflammation",
+      "High quality and no fishy taste"
+    ],
+    rating: 4.7
+  },
+  {
+    id: 4,
+    name: "Magnesium Glycinate",
+    benefit: "Sleep, recovery, and stress support",
+    science: [
+      "Supports nervous system regulation",
+      "Improves sleep quality and relaxation",
+      "Helps muscle recovery and reduces stress"
+    ],
+    research: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5452224/",
+    amazon: "https://amzn.to/41Sa7fy",
+    reviews: [
+      "Best sleep I’ve had in years",
+      "Helps me relax at night",
+      "Huge difference in recovery"
+    ],
+    rating: 4.8
+  },
+  {
+    id: 5,
+    name: "Resveratrol",
+    benefit: "Antioxidant for aging and cellular health",
+    science: [
+      "Acts as a powerful antioxidant",
+      "Supports cellular protection pathways",
+      "Linked to longevity-related mechanisms"
+    ],
+    research: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6164842/",
+    amazon: "https://amzn.to/3NMXLSP",
+    reviews: [
+      "Feel healthier overall",
+      "Great addition to my stack",
+      "Love the anti-aging benefits"
+    ],
+    rating: 4.5
+  }
+];
+
+export default function App() {
+  const [selected, setSelected] = useState(null);
+  const [search, setSearch] = useState("");
+
+  const filtered = supplements.filter((s) =>
+    s.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <div className="bg-black text-white min-h-screen font-sans">
+
+      <nav className="flex justify-between items-center p-6 border-b border-gray-800">
+        <h1 className="text-2xl font-bold">LONGEVITY LABS</h1>
+      </nav>
+
+      <section className="text-center py-24">
+        <h2 className="text-5xl font-bold mb-4">Extend Your Prime</h2>
+        <p className="text-gray-400">Science-backed supplements for longevity</p>
+      </section>
+
+      <div className="px-6 mb-10 max-w-xl mx-auto">
+        <input
+          type="text"
+          placeholder="Search supplements..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="w-full p-3 rounded bg-gray-900"
+        />
+      </div>
+
+      <section className="grid md:grid-cols-3 gap-6 px-6">
+        {filtered.map((s) => (
+          <div
+            key={s.id}
+            onClick={() => setSelected(s)}
+            className="border p-6 rounded cursor-pointer"
+          >
+            <h3>{s.name}</h3>
+            <p>{s.benefit}</p>
+            <p>⭐ {s.rating}</p>
+          </div>
+        ))}
+      </section>
+
+      {selected && (
+        <div className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center">
+          <div className="bg-gray-900 p-8 rounded max-w-md">
+            <h2 className="text-2xl mb-2">{selected.name}</h2>
+            <p className="mb-4">{selected.benefit}</p>
+
+            <h3 className="font-bold">Science</h3>
+            {selected.science.map((s, i) => (
+              <p key={i} className="text-sm text-gray-400">• {s}</p>
+            ))}
+
+            <a href={selected.research} target="_blank" className="text-blue-400 underline block mt-2">
+              View Study →
+            </a>
+
+            <h3 className="font-bold mt-4">Reviews</h3>
+            {selected.reviews.map((r, i) => (
+              <p key={i} className="text-sm text-gray-400">“{r}”</p>
+            ))}
+
+            <a
+              href={selected.amazon}
+              target="_blank"
+              className="block mt-6 bg-white text-black text-center py-2 rounded"
+            >
+              Buy on Amazon →
+            </a>
+
+            <button onClick={() => setSelected(null)} className="mt-4 w-full border py-2">
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+
+    </div>
+  );
+}
